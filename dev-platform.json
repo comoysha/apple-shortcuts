@@ -1,0 +1,28 @@
+{
+  "_说明": "apple-shortcuts 公开开源仓库极简底座配置（本地简易项目）。合并前自动运行隐私守卫与单元测试。",
+  "multica_project": "apple-shortcuts",
+  "base_branch": "main",
+  "tests": {
+    "runner": "python3 scripts/privacy_guard.py && python3 -m unittest discover -s tests",
+    "pattern": "^tests/test_.*\\.py$",
+    "always": [
+      "tests/test_privacy_guard.py"
+    ]
+  },
+  "merge": {
+    "checks": "python3 scripts/privacy_guard.py && python3 -m unittest discover -s tests",
+    "method": "squash",
+    "on_confirmed": "~/.local/share/dev-platform/current/tools/merge/gate.py confirm --multica"
+  },
+  "not_needed": {
+    "worktree.port_range": "纯快捷指令开源仓库，无常驻服务，不需要端口",
+    "worktree.setup": "仅依赖 Python 标准库、macOS 自带 shortcuts CLI 与底座浏览器工具，无需额外安装依赖",
+    "worktree.shared_files": "公开仓库无本地私有配置",
+    "worktree.data_isolation": "无数据库",
+    "worktree.teardown": "无测试台和副本库",
+    "testbench.up": "无 Web 服务，验收以 privacy_guard、单测与渲染图核验为准",
+    "release.packages": "仓库产物为已签名 .shortcut 文件与 README 图片，不打包手机 App",
+    "release.branch_package": "仓库不打包手机 App",
+    "release.deploy": "GitHub 公开仓库，合并到 main 即对外发布"
+  }
+}

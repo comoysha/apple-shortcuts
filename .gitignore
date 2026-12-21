@@ -16,3 +16,6 @@ coverage/
 
 # 转写产出与原始响应（含用户私密音频内容，不入库）
 data/
+
+# 本地私有敏感词表（不进公开仓库）
+.privacy_words.local

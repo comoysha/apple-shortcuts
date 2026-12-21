@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<title>Hero 全景架构图</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<div class="mock-canvas" id="hero-architecture" data-theme="light">
+  <div class="hero-top">
+    <div>
+      <div class="repo-pill">
+        <span class="dot-live"></span>
+        <span>comoysha / apple-shortcuts</span>
+      </div>
+      <div class="hero-title">我的 iOS 个人效率层</div>
+      <div class="hero-sub">
+        把 iPhone 动作按钮与分享菜单，打造成直连 Mac、Tailscale 与 AI 研发工作流的零摩擦遥控层。
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-chip">
+        <div class="stat-val">5 + 6</div>
+        <div class="stat-lbl">精选与扩展指令</div>
+      </div>
+      <div class="stat-chip">
+        <div class="stat-val">0</div>
+        <div class="stat-lbl">硬编码隐私地址</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="arch-grid">
+    <!-- 左栏：手机触发 -->
+    <div class="bento-col">
+      <div class="col-head">
+        <span>01 · 手机触发</span>
+        <span class="col-tag tag-purple">iPhone</span>
+      </div>
+      <div class="node-item">
+        <div class="node-icon tag-purple">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div>
+          <div class="node-title">动作按钮 / 锁屏组件</div>
+          <div class="node-desc">随时盲操一键唤起菜单</div>
+        </div>
+      </div>
+      <div class="node-item">
+        <div class="node-icon tag-blue">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" x2="12" y1="2" y2="15"/></svg>
+        </div>
+        <div>
+          <div class="node-title">系统分享菜单</div>
+          <div class="node-desc">截屏与相册图片直接分发</div>
+        </div>
+      </div>
+      <div class="node-item">
+        <div class="node-icon tag-amber">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="9" y2="9"/><line x1="4" x2="20" y1="15" y2="15"/><line x1="10" x2="8" y1="3" y2="21"/><line x1="16" x2="14" y1="3" y2="21"/></svg>
+        </div>
+        <div>
+          <div class="node-title">导入问题参数化</div>
+          <div class="node-desc">安装时弹窗填写自己地址</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中栏：双层架构 -->
+    <div class="bento-col">
+      <div class="col-head">
+        <span>02 · 快捷指令双层架构</span>
+        <span class="col-tag tag-blue">已签名 .shortcut</span>
+      </div>
+      <div class="layer-box featured">
+        <div class="layer-head">
+          <span class="layer-name">跨端协同 · Tailscale 私网</span>
+          <span class="col-tag tag-blue">SSH / HTTPS</span>
+        </div>
+        <div class="pill-row">
+          <span class="mini-pill">
+            <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>
+            远程切换 Agent 模型
+          </span>
+          <span class="mini-pill">
+            <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+            截图直传 Mac 剪贴板
+          </span>
+          <span class="mini-pill">
+            <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            内网入口与 AI 用量
+          </span>
+        </div>
+      </div>
+      <div class="layer-box">
+        <div class="layer-head">
+          <span class="layer-name">纯 iOS · 零依赖即装即用</span>
+          <span class="col-tag tag-green">免配置</span>
+        </div>
+        <div class="pill-row">
+          <span class="mini-pill">
+            <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+            按用途截屏归档
+          </span>
+          <span class="mini-pill">
+            <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><line x1="12" x2="12" y1="3" y2="21"/></svg>
+            水平 / 垂直拼图
+          </span>
+          <span class="mini-pill">
+            <svg class="svg-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+            OCR 与日程复盘
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右栏：落地执行 -->
+    <div class="bento-col">
+      <div class="col-head">
+        <span>03 · 落地执行</span>
+        <span class="col-tag tag-green">Mac 与 AI</span>
+      </div>
+      <div class="node-item">
+        <div class="node-icon tag-blue">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div>
+          <div class="node-title">多 Agent 研发产线</div>
+          <div class="node-desc">远程热切角色与模型配置</div>
+        </div>
+      </div>
+      <div class="node-item">
+        <div class="node-icon tag-green">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+        </div>
+        <div>
+          <div class="node-title">Mac 剪贴板与目录</div>
+          <div class="node-desc">自动落盘并可直接粘贴</div>
+        </div>
+      </div>
+      <div class="node-item">
+        <div class="node-icon tag-purple">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        </div>
+        <div>
+          <div class="node-title">自建看板与相册</div>
+          <div class="node-desc">用量速查与整洁分类相册</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-footer">
+    <span>
+      <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      原生「导入问题」脱敏，零硬编码
+    </span>
+    <span>
+      <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      可读中文动作步骤 + 已签名直装包
+    </span>
+    <span>
+      <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      隐私词表守卫自动拦截二进制漏网
+    </span>
+  </div>
+</div>
+
+</body>
+</html>

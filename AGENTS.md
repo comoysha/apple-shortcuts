@@ -5,7 +5,13 @@
 ## 先读这些
 
 1. 本项目的技术规范：[`CLAUDE.md`](CLAUDE.md)。
-2. 所有项目共用的任务规则：`~/dev-platform/rules/multica-workflow.md`。
+2. 底座配置：[`dev-platform.json`](dev-platform.json)（本地简易项目，默认基准分支 `main`）。
+3. 所有项目共用的任务规则：`~/.local/share/dev-platform/current/rules/workflow.md`。
+
+## 验收与合并闸约定
+
+- 开发完成并提交推送后，**验收必须运行** `~/.local/share/dev-platform/current/tools/merge/gate.py prepare`（会自动执行 `python3 scripts/privacy_guard.py && python3 -m unittest discover -s tests`）。
+- 视觉卡片渲染统一复用底座浏览器入口 `node ~/.local/share/dev-platform/current/tools/browser/browser.cjs --issue MU-<n> --headless --script <绝对路径>`，禁止自行安装 Playwright / Chrome。
 
 ## 本项目特有的红线与约定
 
