@@ -1,0 +1,18 @@
+.env
+node_modules/
+.venv/
+venv/
+__pycache__/
+.DS_Store
+dist/
+coverage/
+
+# Python
+*.pyc
+.pytest_cache/
+
+# 转写子工作流：异步任务状态快照（运行时生成）
+.transcription_tasks.json
+
+# 转写产出与原始响应（含用户私密音频内容，不入库）
+data/
