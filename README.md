@@ -1,12 +1,18 @@
 # 我的 iOS 个人效率层（apple-shortcuts）
 
-把 iPhone 动作按钮与系统分享菜单，打造成直连 Mac、Tailscale 私网与 AI 研发工作流的零摩擦遥控层。仓库内所有 `.shortcut` 文件均已完成脱敏参数化并经 `shortcuts sign --mode anyone` 签名，配合中文动作步骤文档与自动化隐私守卫，零硬编码隐私地址。
+我习惯把 iPhone 的动作按钮和系统分享菜单，变成连接 Mac 与 AI 工作流的随身遥控器。这个仓库公开了我日常高频使用的 11 条 Apple 快捷指令——涉及个人地址的均已改成安装时填写的通用占位符，下载即可使用。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-architecture-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/assets/hero-architecture-light.png">
   <img alt="我的 iOS 个人效率层全景架构图" src="docs/assets/hero-architecture-light.png" width="100%">
 </picture>
+
+## 为什么做它
+
+- **先消除摩擦，再谈造工具**：切换模型、把手机截图送到 Mac 剪贴板、按用途归档截图、快速拼图——这些每天都会发生的小动作，不需要专门开发并维护一个 App，用系统原生能力就能做成零负担的随身入口。
+- **把复杂留在背后，把简单留给手边**：跨端协同通过 Tailscale 私网与极简接收端串起来，手机侧只保留两下点击；纯本地场景不依赖任何外部服务，装好就能用。
+- **公开仓库保持边界与克制**：只挑选通用、可复用的效率指令开源；所有个人主机与路径都改为安装时弹窗填写，涉及私人设备、家庭信息与私有环境的指令不收录在本仓库。
 
 ## 目录
 
@@ -16,9 +22,8 @@
   - [03 · 按用途与 App 截屏归档](#03--按用途与-app-截屏归档)
   - [04 · 水平 / 垂直智能拼图](#04--水平--垂直智能拼图)
   - [05 · Tailscale 内网入口与 AI 用量速查](#05--tailscale-内网入口与-ai-用量速查)
-- [更多纯 iOS 扩展工具（折叠）](#更多纯-ios-扩展工具)
-- [导入与安全脱敏说明](#导入与安全脱敏说明)
-- [本地维护与重新渲染](#本地维护与重新渲染)
+- [更多纯 iOS 扩展工具](#更多纯-ios-扩展工具)
+- [怎么开始使用](#怎么开始使用)
 
 ---
 
@@ -36,7 +41,7 @@
   <img alt="01 手机远程切换 AI Agent 模型" src="docs/assets/card-01-ssh-agent-switcher-light.png" width="100%">
 </picture>
 
-| 导入参数（`WFWorkflowImportQuestions`） | 默认占位符 | 说明 |
+| 安装时需填入 | 默认占位符 | 说明 |
 | --- | --- | --- |
 | Tailscale Mac 主机名 | `your-mac.ts.net` | 替换为你的 Mac Tailscale 域名 |
 | SSH 用户名 | `your-user` | 替换为远端登录用户名 |
@@ -48,7 +53,7 @@
 
 > **跨端协同 · Tailscale + HTTPS** | [下载已签名快捷指令](shortcuts/cross-device/02-quick-shot-to-mac/quick-shot-to-mac.shortcut) | [查看动作步骤说明](shortcuts/cross-device/02-quick-shot-to-mac/README.md) | [Python 接收端参考](shortcuts/cross-device/02-quick-shot-to-mac/receiver.py)
 
-合并「立即截屏上传」与「相册选图直传」两条高频路径。图片经 Tailscale 私网 POST 上传至 Mac 极简接收端，自动按份数上限轮转落盘并写入系统剪贴板。
+合并「立即截屏上传」与「相册选图直传」两条高频路径。图片经 Tailscale 私网上传至 Mac 上的极简接收端，自动按份数上限轮转落盘并写入系统剪贴板，回到电脑直接粘贴即可。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-02-quick-shot-to-mac-dark.png">
@@ -56,7 +61,7 @@
   <img alt="02 手机截图直传 Mac 剪贴板" src="docs/assets/card-02-quick-shot-to-mac-light.png" width="100%">
 </picture>
 
-| 导入参数（`WFWorkflowImportQuestions`） | 默认占位符 | 说明 |
+| 安装时需填入 | 默认占位符 | 说明 |
 | --- | --- | --- |
 | Mac 接收端 URL | `https://your-mac.ts.net/upload` | 替换为你的私网接收端地址（建议搭配 `tailscale serve`） |
 
@@ -80,7 +85,7 @@
 
 > **纯 iOS · 零依赖** | [下载已签名快捷指令](shortcuts/standalone/04-smart-collage/smart-collage.shortcut) | [查看动作步骤说明](shortcuts/standalone/04-smart-collage/README.md)
 
-合并水平并排对比与垂直长图汇总工作流，去除第三方专有路径依赖，使用系统原生图像处理无水印输出至「最近项目」相册。
+合并水平并排对比与垂直长图汇总工作流，使用系统原生图像处理无水印输出至「最近项目」相册，不依赖任何第三方 App。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/card-04-smart-collage-dark.png">
@@ -102,7 +107,7 @@
   <img alt="05 Tailscale 内网入口与 AI 用量速查" src="docs/assets/card-05-tailscale-quick-portal-light.png" width="100%">
 </picture>
 
-| 导入参数（`WFWorkflowImportQuestions`） | 默认占位符 | 说明 |
+| 安装时需填入 | 默认占位符 | 说明 |
 | --- | --- | --- |
 | Tailscale 服务入口 URL | `https://your-mac.ts.net:8443` | 替换为你的内网控制台地址 |
 | AI 用量接口 URL | `https://your-mac.ts.net/api/usage` | 替换为你的只读用量统计接口 |
@@ -131,33 +136,11 @@
 
 ---
 
-## 导入与安全脱敏说明
+## 怎么开始使用
 
-1. **一键导入**：在 iPhone 或 Mac 点击上方 `.shortcut` 下载链接，系统将自动唤起「快捷指令」App 并提示添加。
-2. **参数填写**：跨端指令内置原生 `WFWorkflowImportQuestions`，添加时会弹窗提示你填入自己的 Tailscale 主机名、SSH 用户名、脚本路径或接收端 URL。
-3. **当前版本构建说明**：本版仓库内预置的 `.shortcut` 文件为基于标准 Apple Shortcuts 动作标识符构建并经 `shortcuts sign --mode anyone` 签名的**纯净通用脱敏模板**（零个人地址与隐私残留）。在拥有 macOS「完全磁盘访问权限」的终端中，可使用 `python3 scripts/export_sanitized.py --mode db` 按本机 `Shortcuts.sqlite` 只读脱敏重导出。
-4. **隐私守卫**：仓库内置 [`scripts/privacy_guard.py`](scripts/privacy_guard.py)，每次校验同时扫描全仓文本文件与 `.shortcut` 二进制 plist / `AEA1` 签名包，拦截真实 `*.ts.net`（白名单仅放行 `your-mac.ts.net` 与 `example.ts.net`）、`100.64.0.0/10` / `192.168.*` 内网 IP、非占位符 `/Users/` 路径、真实邮箱、凭据密钥，以及 `README.md` 和展示图模板中的任何 Emoji 字符。
-5. **敏感内容不入库**：密码/邮箱管理、个人家庭信息、车辆控制、代理切换与私有本地自动化脚本均已明确排除在公开仓库之外。
-
-## 本地维护与重新渲染
-
-本项目主要使用 Python 3.11+ 标准库、macOS 自带 `shortcuts` CLI 与无头 Chrome/Playwright 渲染管线，克隆后可直接运行（无需额外安装 Python 依赖）：
-
-```bash
-# 1. 运行隐私词表与零 Emoji 守卫
-python3 scripts/privacy_guard.py
-
-# 2. 运行单元测试
-python3 -m unittest discover -s tests
-
-# 3. 重新生成通用脱敏并签名的 .shortcut 文件（或在有 FDA 权限的终端加 --mode db）
-python3 scripts/export_sanitized.py --mode template
-
-# 4. 重新渲染 docs/assets/ 下 12 张亮/暗双模式 2x 高清 Bento 图（复用底座 browser.cjs）
-python3 scripts/render_cards.py --issue MU-890
-```
-
-如需添加个人专属隐私词条进行本地额外拦截，可在仓库根目录创建 `.privacy_words.local`（已加入 `.gitignore`，每行一个词）或设置环境变量 `PRIVACY_GUARD_EXTRA_WORDS`。
+1. **点击导入**：在 iPhone 或 Mac 点击上方任意 `.shortcut` 链接，系统会自动唤起「快捷指令」App 并提示添加。
+2. **填写你自己的地址**：仅跨端协同指令会在添加时弹窗询问主机名、用户名或接口地址；纯 iOS 指令免配置，装好即可使用。
+3. **关于隐私与范围**：仓库内全部公开指令均为已脱敏的通用模板，不含个人真实地址或敏感配置；涉及个人家庭信息、车辆控制、账号凭据与私有环境的指令均未收录。
 
 ## 许可证
 
